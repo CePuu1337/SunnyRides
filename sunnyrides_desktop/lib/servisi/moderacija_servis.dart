@@ -1,5 +1,6 @@
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
+import '../modeli/obavijest.dart';
 import '../modeli/recenzija.dart';
 
 /// Recenzije i obavijesti - dva manja modula koja osoblje odrzava.

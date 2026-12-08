@@ -47,9 +47,6 @@ public interface IAvailabilityService
         int voziloId, DateTime datumOd, DateTime datumDo,
         int? ignorisiRezervacijuId = null, CancellationToken ct = default);
 
-    Task<List<int>> SlobodnaVozilaAsync(
-        int? poslovnicaId, DateTime datumOd, DateTime datumDo, CancellationToken ct = default);
-
     /// <summary>
     /// Potvrdjene i jos vazece rezervacije koje se preklapaju sa zadatim periodom.
     /// Uposlenik ih vidi prije nego unese blokadu, da odluci hoce li ponuditi

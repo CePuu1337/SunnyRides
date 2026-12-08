@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
+import '../../modeli/stavka.dart';
 import '../../modeli/tacka.dart';
 import '../../modeli/vozilo.dart';
 import '../../servisi/katalog_servis.dart';

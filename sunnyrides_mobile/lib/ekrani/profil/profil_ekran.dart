@@ -86,7 +86,111 @@ class _ProfilEkranStanje extends State<ProfilEkran> {
     }
   }
 
+  /// Dodir na ikonu kamere. Bez slike odmah otvara galeriju; kad slika postoji,
+  /// nudi i njeno uklanjanje.
   Future<void> _promijeniSliku() async {
+    if (_korisnik?.thumbnailUrl == null) {
+      await _odaberiSliku();
+
+      return;
+    }
+
+    final radnja = await showModalBottomSheet<_RadnjaSlike>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Odaberi novu fotografiju'),
+              onTap: () => Navigator.of(context).pop(_RadnjaSlike.nova),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_outline, color: Boje.greska),
+              title: const Text('Ukloni fotografiju'),
+              onTap: () => Navigator.of(context).pop(_RadnjaSlike.ukloni),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (!mounted) {
+      return;
+    }
+
+    switch (radnja) {
+      case _RadnjaSlike.nova:
+        await _odaberiSliku();
+      case _RadnjaSlike.ukloni:
+        await _ukloniSliku();
+      case null:
+        break;
+    }
+  }
+
+  Future<void> _ukloniSliku() async {
+    // Fajl se brise sa servera, pa se fotografija ne moze vratiti - samo ponovo
+    // postaviti.
+    final potvrda = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Ukloniti fotografiju?'),
+        content: const Text(
+          'Fotografija profila se trajno briše. Umjesto nje prikazivat će se '
+          'vaši inicijali.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Odustani'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: Boje.greska),
+            child: const Text('Da, ukloni'),
+          ),
+        ],
+      ),
+    );
+
+    if (potvrda != true || !mounted) {
+      return;
+    }
+
+    setState(() => _slanjeSlike = true);
+
+    try {
+      final korisnik = await _servis.ukloniSliku();
+
+      if (!mounted) {
+        return;
+      }
+
+      context.read<Sesija>().osvjeziKorisnika(korisnik);
+
+      setState(() {
+        _korisnik = korisnik;
+        _slanjeSlike = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Fotografija profila je uklonjena.')),
+      );
+    } on ApiGreska catch (greska) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() => _slanjeSlike = false);
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(greska.poruka)));
+    }
+  }
+
+  Future<void> _odaberiSliku() async {
     final odabrana = await _birac.pickImage(
       source: ImageSource.gallery,
       maxWidth: 1200,
@@ -281,6 +385,8 @@ class _ProfilEkranStanje extends State<ProfilEkran> {
     await _ucitaj();
   }
 }
+
+enum _RadnjaSlike { nova, ukloni }
 
 class _Zaglavlje extends StatelessWidget {
   const _Zaglavlje({

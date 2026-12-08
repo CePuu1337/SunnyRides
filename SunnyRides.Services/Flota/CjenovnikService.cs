@@ -8,6 +8,7 @@ using SunnyRides.Services.Base;
 using SunnyRides.Services.Database;
 using SunnyRides.Services.Database.Entities;
 using SunnyRides.Services.Exceptions;
+using SunnyRides.Services.Vrijeme;
 
 namespace SunnyRides.Services.Flota;
 
@@ -208,7 +209,7 @@ public class CjenovnikService
         {
             throw new BusinessException(
                 $"Period se preklapa sa tarifom \"{postojeca.Naziv}\" " +
-                $"({postojeca.DatumOd:dd.MM.yyyy.} - {postojeca.DatumDo:dd.MM.yyyy.}).");
+                $"({LokalnoVrijeme.Datum(postojeca.DatumOd)} - {LokalnoVrijeme.Datum(postojeca.DatumDo)}).");
         }
     }
 }

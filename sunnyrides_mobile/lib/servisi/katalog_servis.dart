@@ -1,5 +1,7 @@
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
+import '../modeli/obavijest.dart';
+import '../modeli/stavka.dart';
 import '../modeli/tacka.dart';
 import '../modeli/vozilo.dart';
 

@@ -55,7 +55,6 @@ class AuthServis {
       // Nalog postoji - ponovna registracija bi samo javila da je ime zauzeto.
       throw ApiGreska(
         status: greska.status,
-        naslov: 'Nalog je otvoren',
         poruka: 'Nalog je otvoren, ali automatska prijava nije uspjela. '
             'Vratite se nazad i prijavite se.',
       );

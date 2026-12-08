@@ -162,8 +162,14 @@ class _CjenovnikFormaStanje extends State<CjenovnikForma> {
       return;
     }
 
-    if (!_datumDo.isAfter(_datumOd)) {
-      setState(() => _greska = 'Kraj sezone mora biti poslije početka.');
+    // Administrator bira dane, a sezona traje od ponoci prvog do kraja posljednjeg
+    // dana - isto kao blokada vozila pri povratu. Bez toga bi posljednji dan sezone
+    // vec bio van nje.
+    final od = KalendarskiDani.ponoc(_datumOd);
+    final doKraja = KalendarskiDani.krajDana(_datumDo);
+
+    if (KalendarskiDani.ponoc(_datumDo).isBefore(od)) {
+      setState(() => _greska = 'Kraj sezone ne može biti prije početka.');
 
       return;
     }
@@ -176,8 +182,8 @@ class _CjenovnikFormaStanje extends State<CjenovnikForma> {
     final zahtjev = <String, dynamic>{
       'modelVozilaId': _modelId,
       'naziv': _naziv.text.trim(),
-      'datumOd': _datumOd.toUtc().toIso8601String(),
-      'datumDo': _datumDo.toUtc().toIso8601String(),
+      'datumOd': od.toUtc().toIso8601String(),
+      'datumDo': doKraja.toUtc().toIso8601String(),
       'mnozilac': _broj(_mnozilac.text) ?? 1,
       'satnaTarifa': _broj(_satna.text),
       'dnevnaTarifa': _broj(_dnevna.text),
@@ -275,7 +281,7 @@ class _CjenovnikFormaStanje extends State<CjenovnikForma> {
                       naPritisak: () => _odaberiDatum(pocetak: true),
                     ),
                     desno: _PoljeDatuma(
-                      natpis: 'Sezona do',
+                      natpis: 'Sezona do (uključujući taj dan)',
                       datum: _datumDo,
                       naPritisak: () => _odaberiDatum(pocetak: false),
                     ),

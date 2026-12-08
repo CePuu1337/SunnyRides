@@ -14,6 +14,7 @@ using SunnyRides.Services.Exceptions;
 using SunnyRides.Model.Poruke;
 using SunnyRides.Services.Fajlovi;
 using SunnyRides.Services.Poruke;
+using SunnyRides.Services.Vrijeme;
 
 namespace SunnyRides.Services.Dozvole;
 
@@ -373,8 +374,8 @@ public class DozvolaService
         if (dozvola.DatumIsteka <= datum)
         {
             rezultat.Obrazlozenje = zaKlijenta
-                ? $"Dozvola istice {dozvola.DatumIsteka:dd.MM.yyyy.}, prije trazenog termina."
-                : $"Dozvola klijenta vazi samo do {dozvola.DatumIsteka:dd.MM.yyyy.}, a to ne pokriva ovaj termin.";
+                ? $"Dozvola istice {LokalnoVrijeme.Datum(dozvola.DatumIsteka)}, prije trazenog termina."
+                : $"Dozvola klijenta vazi samo do {LokalnoVrijeme.Datum(dozvola.DatumIsteka)}, a to ne pokriva ovaj termin.";
             return rezultat;
         }
 
@@ -424,7 +425,7 @@ public class DozvolaService
         rezultat.MozeRezervisati = false;
 
         var upozorenje = dozvola.DatumIsteka <= DateTime.UtcNow
-            ? $" Napomena: dozvola je istekla {dozvola.DatumIsteka:dd.MM.yyyy.}"
+            ? $" Napomena: dozvola je istekla {LokalnoVrijeme.Datum(dozvola.DatumIsteka)}"
             : string.Empty;
 
         rezultat.Obrazlozenje = rezultat.DozvoljeneKategorijeIds.Count == 0

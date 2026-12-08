@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
-import '../../modeli/vozilo.dart';
+import '../../modeli/stavka.dart';
 
 /// Nacin poredanja rezultata pretrage.
 ///

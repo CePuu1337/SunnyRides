@@ -85,11 +85,7 @@ class Sesija extends ChangeNotifier {
     if (!korisnik.jeKlijent) {
       await _auth.odjava();
 
-      throw ApiGreska(
-        status: 403,
-        poruka: _porukaZaOsoblje,
-        naslov: 'Pogrešna aplikacija',
-      );
+      throw ApiGreska(status: 403, poruka: _porukaZaOsoblje);
     }
 
     await _provjeriDozvolu();

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
+import '../../modeli/dostupnost.dart';
 import '../../modeli/vozilo.dart';
 import '../../servisi/cijena_servis.dart';
 import '../../servisi/rezervacija_servis.dart';

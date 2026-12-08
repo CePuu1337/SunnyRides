@@ -52,8 +52,6 @@ class SifrarnikServis {
 
   /// Poziva se kad ekran izmijeni sifrarnik, da sljedeca lista ne bude zastarjela.
   void zaboravi(String putanja) => _zapamceno.remove(putanja);
-
-  void zaboraviSve() => _zapamceno.clear();
 }
 
 /// Citanje i pisanje jednog sifrarnika, bez obzira kojeg.

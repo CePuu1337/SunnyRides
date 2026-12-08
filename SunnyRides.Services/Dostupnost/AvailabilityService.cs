@@ -103,23 +103,6 @@ public class AvailabilityService : IAvailabilityService
         }
     }
 
-    public async Task<List<int>> SlobodnaVozilaAsync(
-        int? poslovnicaId, DateTime datumOd, DateTime datumDo, CancellationToken ct = default)
-    {
-        ProvjeriPeriod(datumOd, datumDo);
-
-        var upit = _context.Vozila.Where(x => x.Aktivno);
-
-        if (poslovnicaId.HasValue)
-        {
-            upit = upit.Where(x => x.PoslovnicaId == poslovnicaId.Value);
-        }
-
-        return await DodajUslovSlobodno(upit, datumOd, datumDo)
-            .Select(x => x.Id)
-            .ToListAsync(ct);
-    }
-
     public async Task<List<PogodjenaRezervacijaDto>> PogodjeneRezervacijeAsync(
         int voziloId, DateTime datumOd, DateTime datumDo, CancellationToken ct = default)
     {

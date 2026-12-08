@@ -70,11 +70,7 @@ class Sesija extends ChangeNotifier {
     if (!korisnik.jeOsoblje) {
       await _auth.odjava();
 
-      throw ApiGreska(
-        status: 403,
-        poruka: _porukaZaKlijenta,
-        naslov: 'Pristup nije dozvoljen',
-      );
+      throw ApiGreska(status: 403, poruka: _porukaZaKlijenta);
     }
 
     _postavi(StanjeSesije.prijavljen, korisnik);

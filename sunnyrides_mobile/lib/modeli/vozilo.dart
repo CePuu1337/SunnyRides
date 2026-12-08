@@ -254,56 +254,6 @@ class Preporuka {
   }
 }
 
-/// Javna objava agencije.
-class Obavijest {
-  const Obavijest({
-    required this.id,
-    required this.naslov,
-    required this.tekst,
-    required this.datumObjave,
-    this.slikaUrl,
-    this.thumbnailUrl,
-  });
-
-  final int id;
-  final String naslov;
-  final String tekst;
-  final String? slikaUrl;
-  final String? thumbnailUrl;
-  final DateTime datumObjave;
-
-  factory Obavijest.izJsona(Map<String, dynamic> json) {
-    return Obavijest(
-      id: citajInt(json['id']),
-      naslov: json['naslov']?.toString() ?? '',
-      tekst: json['tekst']?.toString() ?? '',
-      slikaUrl: json['slikaUrl']?.toString(),
-      thumbnailUrl: json['thumbnailUrl']?.toString(),
-      datumObjave: citajDatum(json['datumObjave']),
-    );
-  }
-}
-
-/// Stavka sifarnika sa nazivom - tip vozila, grad, poslovnica.
-class Stavka {
-  const Stavka({required this.id, required this.naziv, this.gradId});
-
-  final int id;
-  final String naziv;
-
-  /// Samo kod poslovnice: grad u kojem je. Filter po poslovnici nudi samo
-  /// poslovnice odabranog grada.
-  final int? gradId;
-
-  factory Stavka.izJsona(Map<String, dynamic> json) {
-    return Stavka(
-      id: citajInt(json['id']),
-      naziv: json['naziv']?.toString() ?? '',
-      gradId: json['gradId'] == null ? null : citajInt(json['gradId']),
-    );
-  }
-}
-
 /// Jedna fotografija iz galerije vozila.
 class SlikaVozila {
   const SlikaVozila({

@@ -9,6 +9,7 @@ import '../../widgeti/birac_fotografija.dart';
 import '../../widgeti/dijalog_forme.dart';
 import '../../widgeti/naknadni_unos.dart';
 import '../../widgeti/obavjestenje.dart';
+import '../../widgeti/potvrda.dart';
 
 /// Izdavanje vozila klijentu.
 ///
@@ -51,6 +52,22 @@ class _IzdavanjeDijalogStanje extends State<IzdavanjeDijalog> {
     super.dispose();
   }
 
+  String _tekstPotvrde() {
+    final stavka = widget.stavka;
+    final vrijeme = _stvarnoVrijeme;
+
+    return [
+      'Vozilo ${stavka.registarskaOznaka ?? ''} se predaje klijentu '
+          '${stavka.klijentImePrezime ?? ''}.',
+      'Kilometraža ${_kilometraza.text.trim()} km, '
+          '${stavka.jeElektricno ? 'baterija' : 'gorivo'} $_gorivo %.',
+      if (vrijeme != null)
+        'Kao vrijeme izdavanja upisuje se ${Formati.datumIVrijeme(vrijeme)}.',
+      'Ove vrijednosti se poslije ne mogu mijenjati i služe kao osnova za '
+          'obračun depozita pri povratu.',
+    ].join(' ');
+  }
+
   Future<void> _sacuvaj() async {
     if (!_forma.currentState!.validate()) {
       return;
@@ -59,6 +76,20 @@ class _IzdavanjeDijalogStanje extends State<IzdavanjeDijalog> {
     if (!_kontrolnaLista) {
       setState(() => _greska = 'Potvrdite da je kontrolna lista prođena.');
 
+      return;
+    }
+
+    // Izdavanje se ne moze ponistiti: od njega se racuna najam, a zapisana
+    // kilometraza i gorivo su osnova za obracun depozita pri povratu. Zato se
+    // ocitane vrijednosti jos jednom pokazu prije upisa.
+    final potvrdjeno = await potvrdiRadnju(
+      context,
+      naslov: 'Evidentirati izdavanje vozila?',
+      tekst: _tekstPotvrde(),
+      potvrda: 'Da, izdaj',
+    );
+
+    if (!potvrdjeno || !mounted) {
       return;
     }
 

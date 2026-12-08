@@ -477,11 +477,16 @@ Oba puta bodovanja rade **samo nad vozilima koja klijent stvarno može rezervisa
 | vozilo je aktivno | `Vozilo.Aktivno` |
 | klijent ga smije voziti | `IDozvolaService.DozvoljeneKategorijeIdAsync` |
 | slobodno je u traženom terminu | `IAvailabilityService.DodajUslovSlobodno` |
+| bez termina: nije trenutno na servisu | `IAvailabilityService.DodajUslovBezAktivneBlokade` |
 | poslovnica, grad, tip vozila | kad ih zahtjev navede |
 
 Oba ključna filtera koriste **iste servise** koje koriste pretraga i kreiranje
 rezervacije. Da preporuke imaju vlastitu provjeru, klijentu bi se moglo ponuditi vozilo
 koje mu rezervacija odbija. Rok važenja dozvole provjerava se na datum preuzimanja.
+
+Početna strana i „Slična vozila" traže preporuke bez termina. Tada se dostupnost ne može
+provjeriti, ali se izbacuju vozila koja upravo imaju aktivnu blokadu (servis ili kvar),
+isto kao u pretrazi bez termina.
 
 ---
 

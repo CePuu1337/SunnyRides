@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:sunnyrides_core/sunnyrides_core.dart';
 
+import '../modeli/kategorija_dozvole.dart';
+
 /// Vlastiti nalog i vlastita dozvola.
 ///
 /// Nijedan poziv ne nosi identifikator korisnika - server ga cita iz tokena, pa se
@@ -135,26 +137,5 @@ class ProfilServis {
       odgovor is Map<String, dynamic> ? odgovor : const {},
       KategorijaDozvole.izJsona,
     ).stavke;
-  }
-}
-
-/// Kategorija dozvole iz sifarnika, sa oznakom i opisom.
-class KategorijaDozvole {
-  const KategorijaDozvole({
-    required this.id,
-    required this.oznaka,
-    required this.opis,
-  });
-
-  final int id;
-  final String oznaka;
-  final String opis;
-
-  factory KategorijaDozvole.izJsona(Map<String, dynamic> json) {
-    return KategorijaDozvole(
-      id: citajInt(json['id']),
-      oznaka: json['oznaka']?.toString() ?? '',
-      opis: json['opis']?.toString() ?? '',
-    );
   }
 }

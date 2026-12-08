@@ -236,19 +236,16 @@ class ApiKlijent {
       throw ApiGreska(
         status: 0,
         poruka: 'Server nije dostupan. Provjerite je li pokrenut i pokušajte ponovo.',
-        naslov: 'Nema veze sa serverom',
       );
     } on http.ClientException {
       throw ApiGreska(
         status: 0,
         poruka: 'Veza sa serverom je prekinuta. Pokušajte ponovo.',
-        naslov: 'Prekinuta veza',
       );
     }
   }
 
   ApiGreska _uGresku(http.Response odgovor) {
-    String? naslov;
     String? poruka;
     final greske = <String, List<String>>{};
 
@@ -256,7 +253,6 @@ class ApiKlijent {
       final tijelo = jsonDecode(utf8.decode(odgovor.bodyBytes));
 
       if (tijelo is Map<String, dynamic>) {
-        naslov = tijelo['title'] as String?;
         poruka = tijelo['detail'] as String?;
 
         final validacija = tijelo['errors'];
@@ -278,9 +274,7 @@ class ApiKlijent {
 
     return ApiGreska(
       status: odgovor.statusCode,
-      naslov: naslov,
       poruka: poruka ?? _podrazumijevanaPoruka(odgovor.statusCode, greske),
-      greskeValidacije: greske,
     );
   }
 

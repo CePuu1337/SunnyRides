@@ -251,6 +251,13 @@ public class RecommenderService : IRecommenderService
         {
             upit = _dostupnost.DodajUslovSlobodno(upit, search.SlobodnoOd.Value, search.SlobodnoDo.Value);
         }
+        else
+        {
+            // Pocetna strana i slicna vozila traze preporuke bez termina. Tada se
+            // dostupnost ne moze provjeriti, ali vozilo koje je upravo na servisu ne
+            // smije biti preporuceno - isto pravilo kao u pretrazi bez termina.
+            upit = _dostupnost.DodajUslovBezAktivneBlokade(upit, DateTime.UtcNow);
+        }
 
         // Iz baze se vuku samo atributi koji ulaze u bodovanje. Puni zapisi sa slikama
         // i nazivima ucitavaju se tek za onih nekoliko vozila koja stvarno idu u odgovor.

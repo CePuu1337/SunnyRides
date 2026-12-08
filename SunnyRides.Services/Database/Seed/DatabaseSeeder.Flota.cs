@@ -1,5 +1,6 @@
 using SunnyRides.Services.Database.Entities;
 using SunnyRides.Services.Fajlovi;
+using SunnyRides.Services.Vrijeme;
 
 namespace SunnyRides.Services.Database.Seed;
 
@@ -114,8 +115,8 @@ public partial class DatabaseSeeder
                 {
                     ModelVozila = model,
                     Naziv = $"Glavna sezona {g}",
-                    DatumOd = new DateTime(g, 6, 1, 0, 0, 0, DateTimeKind.Utc),
-                    DatumDo = new DateTime(g, 9, 30, 23, 59, 59, DateTimeKind.Utc),
+                    DatumOd = LokalnoVrijeme.UUtc(new DateTime(g, 6, 1)),
+                    DatumDo = LokalnoVrijeme.UUtc(new DateTime(g, 9, 30, 23, 59, 59)),
                     Mnozilac = 1.30m,
                     PopustPrag1 = 3, PopustProcenat1 = 5m,
                     PopustPrag2 = 7, PopustProcenat2 = 10m
@@ -125,8 +126,8 @@ public partial class DatabaseSeeder
                 {
                     ModelVozila = model,
                     Naziv = $"Vansezona {g}/{g + 1}",
-                    DatumOd = new DateTime(g, 10, 1, 0, 0, 0, DateTimeKind.Utc),
-                    DatumDo = new DateTime(g + 1, 5, 31, 23, 59, 59, DateTimeKind.Utc),
+                    DatumOd = LokalnoVrijeme.UUtc(new DateTime(g, 10, 1)),
+                    DatumDo = LokalnoVrijeme.UUtc(new DateTime(g + 1, 5, 31, 23, 59, 59)),
                     Mnozilac = 0.85m,
                     PopustPrag1 = 3, PopustProcenat1 = 5m,
                     PopustPrag2 = 7, PopustProcenat2 = 10m
